@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2440">
+  <meta name="description" content="Diagrama Unifilar das Linhas 11, 12 e 13 — Rede Aérea de Tração 3kVcc, Sinalização 4,4kV e Linhas de Transmissão de 34,5kV e 13,8kV.">
+  <title>Diagrama Unifilar — Linhas 11, 12 e 13</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2440'/%3E%3Cpath d='M10 42h44M18 42V24m14 18V18m14 24V28' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='20' r='4' fill='white'/%3E%3Ccircle cx='32' cy='14' r='4' fill='white'/%3E%3Ccircle cx='46' cy='24' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-wrap">
+      <div class="eyebrow">Trivia Trens · Engenharia de Manutenção</div>
+      <h1>Diagrama Unifilar das Linhas 11, 12 e 13</h1>
+      <p>Rede Aérea de Tração 3kVcc · Sinalização 4,4kV · Transmissão 34,5kV e 13,8kV</p>
+    </div>
+    <div class="doc-chip" aria-label="Dados do documento">
+      <strong>DES-MAN-9SRA-36-0003</strong>
+      <span>Revisão 00 · Vigente · 04/08/2026</span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Ferramentas do diagrama">
+    <div class="search-box">
+      <label class="sr-only" for="search">Buscar no diagrama</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" autocomplete="off" placeholder="Buscar estação, código, seccionadora…">
+      <button id="clearSearch" class="clear-search" type="button" aria-label="Limpar busca" hidden>×</button>
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+
+    <div class="tool-group" aria-label="Navegação rápida">
+      <button type="button" data-view="geral">Visão geral</button>
+      <button type="button" data-view="legendas">Legendas</button>
+      <button type="button" data-view="selo">Notas e selo</button>
+    </div>
+
+    <div class="tool-group zoom-group" aria-label="Zoom">
+      <button id="zoomOut" type="button" aria-label="Diminuir zoom">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" type="button" aria-label="Aumentar zoom">+</button>
+      <button id="fit" type="button">Ajustar</button>
+      <button id="fullscreen" type="button">Tela cheia</button>
+    </div>
+
+    <div class="tool-group actions">
+      <button id="infoButton" type="button">Informações</button>
+      <a class="button-link" href="DES-MAN-9SRA-36-0003-V0_Diagrama_Unifilar_Geral.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+      <a class="button-link primary" href="DES-MAN-9SRA-36-0003-V0_Diagrama_Unifilar_Geral.pdf" download>Baixar PDF</a>
+    </div>
+  </section>
+
+  <main id="viewer" class="viewer" aria-label="Visualizador interativo do diagrama unifilar">
+    <div id="diagramLayer" class="diagram-layer"></div>
+    <div id="highlight" class="highlight" hidden></div>
+    <div id="loading" class="loading">Carregando diagrama…</div>
+    <div class="hint" id="hint">Arraste para mover · use a roda do mouse ou pinça para ampliar · toque duas vezes para aproximar</div>
+    <div id="minimap" class="minimap" aria-label="Mapa de localização no desenho" title="Clique para ir a um trecho do desenho">
+      <img src="preview.jpg" alt="">
+      <div id="minimapRect" class="minimap-rect"></div>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status">Documento DES-MAN-9SRA-36-0003 · Folha 00 · Sem escala</span>
+    <span class="status-right">Confira sempre a condição real em campo e com o CCM antes de qualquer atuação.</span>
+  </footer>
+
+  <aside id="infoDrawer" class="drawer" aria-hidden="true" aria-label="Informações do documento">
+    <div class="drawer-head">
+      <div>
+        <div class="eyebrow dark">Sobre este desenho</div>
+        <h2>Informações do documento</h2>
+      </div>
+      <button id="closeInfo" type="button" aria-label="Fechar informações">×</button>
+    </div>
+    <dl class="details">
+      <div><dt>Projeto</dt><dd>Diagrama Elétrico Unificado — Linhas 11, 12 e 13 — Trivia Trens</dd></div>
+      <div><dt>Título</dt><dd>Diagrama Unifilar das Linhas 11, 12 e 13</dd></div>
+      <div><dt>Subtítulo</dt><dd>Rede Aérea de Tração — 3kVcc e Sinalização 4,4kV; Linhas de Transmissão de 34,5kV e 13,8kV</dd></div>
+      <div><dt>Número / código</dt><dd>DES-MAN-9SRA-36-0003</dd></div>
+      <div><dt>Revisão / folha</dt><dd>00 / 00</dd></div>
+      <div><dt>Status</dt><dd>Vigente</dd></div>
+      <div><dt>Data</dt><dd>04/08/2026</dd></div>
+      <div><dt>Área</dt><dd>Engenharia de Manutenção</dd></div>
+      <div><dt>Desenhista</dt><dd>Matheus Parente da Costa</dd></div>
+      <div><dt>Verificador</dt><dd>Jefferson Thales da Silva Morais</dd></div>
+      <div><dt>Aprovador</dt><dd>Marco Antonio</dd></div>
+      <div><dt>Referência CPTM</dt><dd>BU3063-1</dd></div>
+    </dl>
+
+    <h3>Notas importantes</h3>
+    <ol class="notes">
+      <li>Este desenho substitui o desenho BU3063-1, revisão “Z”.</li>
+      <li>Todas as correções e modificações devem ser previamente autorizadas pela equipe de Engenharia.</li>
+      <li>Os desligamentos da Rede Aérea devem seguir os documentos de Implantação de Segurança Elétrica (ITS), na versão vigente.</li>
+      <li>A quilometragem/poste dos travessões é uma referência e não representa, necessariamente, a posição exata de seu centro.</li>
+      <li>Confirme a localização em campo antes de qualquer atuação, especialmente em procedimentos de segurança elétrica. Havendo divergência, informe a Engenharia.</li>
+      <li>A configuração representa a condição normal dos sistemas de 3kVcc, Linha de Transmissão e CTC. Antes de atuar, confira a posição real dos disjuntores e seccionadoras em conjunto com o CCM.</li>
+    </ol>
+
+    <div class="drawer-actions">
+      <a class="button-link primary" href="DES-MAN-9SRA-36-0003-V0_Diagrama_Unifilar_Geral.pdf" download>Baixar o PDF original</a>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
