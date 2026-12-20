@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diagrama-unifilar-v2-offline';
+const CACHE_NAME = 'diagrama-unifilar-v3-offline';
 const ASSETS = [
   './',
   'index.html',
@@ -25,7 +25,9 @@ const ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
+      // Guarda arquivo a arquivo: se um item falhar (ex.: PDF grande numa
+      // conexão ruim), o restante — desenho, busca e zoom — continua offline.
+      .then(cache => Promise.allSettled(ASSETS.map(asset => cache.add(asset))))
       .then(() => self.skipWaiting())
   );
 });

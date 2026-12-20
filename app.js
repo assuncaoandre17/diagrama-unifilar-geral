@@ -397,8 +397,11 @@
     }
     if (installPrompt) {
       installPrompt.prompt();
-      await installPrompt.userChoice.catch(() => null);
+      const choice = await installPrompt.userChoice.catch(() => null);
       installPrompt = null;
+      if (!choice || choice.outcome !== 'accepted') {
+        showToast('Sem problema: o diagrama já fica guardado neste aparelho depois de abrir o site com internet. Para ter o ícone, use “Instalar aplicativo” ou “Adicionar à tela inicial” no menu do navegador.');
+      }
       return;
     }
     const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -408,15 +411,24 @@
   });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('service-worker.js')
-        .then(() => navigator.serviceWorker.ready)
-        .then(() => {
-          installButton.textContent = isStandalone ? 'Offline pronto ✓' : 'Instalar / offline ✓';
-          installButton.title = 'Diagrama guardado neste aparelho para uso offline';
-        })
-        .catch(() => { /* o site continua funcionando online normalmente */ });
-    });
+    const markOfflineReady = () => {
+      installButton.textContent = isStandalone ? 'Offline pronto ✓' : 'Instalar / offline ✓';
+      installButton.title = 'Diagrama guardado neste aparelho para uso offline';
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', markOfflineReady);
+    navigator.serviceWorker.register('service-worker.js')
+      .then(registration => {
+        if (registration.active) markOfflineReady();
+        const worker = registration.installing || registration.waiting;
+        if (worker) {
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'activated') markOfflineReady();
+          });
+        }
+        return navigator.serviceWorker.ready;
+      })
+      .then(markOfflineReady)
+      .catch(() => { /* o site continua funcionando online normalmente */ });
   }
 
   // Dados do desenho embutidos como reserva: mesmo se o diagram.json não
