@@ -84,6 +84,8 @@
     minimapRect.style.width = `${Math.max(4, (vx1 - vx0) * mm.width)}px`;
     minimapRect.style.height = `${Math.max(4, (vy1 - vy0) * mm.height)}px`;
     zoomLabel.textContent = `${Math.round(scale / fitScale * 100)}%`;
+    const zoomLabelFloat = document.getElementById('zoomLabelFloat');
+    if (zoomLabelFloat) zoomLabelFloat.textContent = zoomLabel.textContent;
   }
 
   function fit() {
@@ -194,12 +196,56 @@
   document.getElementById('zoomIn').addEventListener('click', () => zoomCenter(1.45));
   document.getElementById('zoomOut').addEventListener('click', () => zoomCenter(1 / 1.45));
   document.getElementById('fit').addEventListener('click', () => { highlightBox = null; fit(); });
-  document.getElementById('fullscreen').addEventListener('click', async () => {
+  // Tela cheia: tenta a do sistema e, se o navegador não permitir
+  // (ex.: Safari do iPhone), usa o modo imersivo da própria página,
+  // escondendo cabeçalho e ferramentas para o desenho ocupar a tela.
+  const fullscreenButton = document.getElementById('fullscreen');
+  let immersive = false;
+  let pseudoFullscreen = false;
+
+  function setImmersive(on) {
+    immersive = on;
+    document.body.classList.toggle('immersive', on);
+    fullscreenButton.textContent = on ? 'Sair da tela cheia' : 'Tela cheia';
+    setTimeout(render, 60);
+  }
+
+  async function enterFullscreen() {
+    setImmersive(true);
+    pseudoFullscreen = true;
+    try {
+      const el = document.documentElement;
+      const request = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!request) return;
+      await request.call(el);
+      pseudoFullscreen = false;
+    } catch (_) {
+      // Sem tela cheia do sistema: o modo imersivo já está valendo.
+    }
+    setTimeout(render, 80);
+  }
+
+  async function exitFullscreenMode() {
+    setImmersive(false);
+    pseudoFullscreen = false;
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-      setTimeout(render, 80);
-    } catch (_) { /* alguns navegadores móveis não permitem tela cheia */ }
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (_) { /* já saiu */ }
+    setTimeout(render, 80);
+  }
+
+  fullscreenButton.addEventListener('click', () => {
+    if (immersive) exitFullscreenMode();
+    else enterFullscreen();
+  });
+  document.getElementById('exitFullscreenFloat').addEventListener('click', exitFullscreenMode);
+  document.getElementById('zoomInFloat').addEventListener('click', () => zoomCenter(1.45));
+  document.getElementById('zoomOutFloat').addEventListener('click', () => zoomCenter(1 / 1.45));
+  document.getElementById('fitFloat').addEventListener('click', () => { highlightBox = null; fit(); });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && immersive && !pseudoFullscreen) setImmersive(false);
+    setTimeout(render, 80);
   });
 
   const views = {

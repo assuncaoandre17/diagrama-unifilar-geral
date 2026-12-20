@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diagrama-unifilar-v3-offline';
+const CACHE_NAME = 'diagrama-unifilar-v4-offline';
 const ASSETS = [
   './',
   'index.html',

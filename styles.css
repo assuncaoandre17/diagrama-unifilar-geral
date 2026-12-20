@@ -241,3 +241,29 @@ h1 { margin: .12rem 0 .1rem; font-size: clamp(1.05rem, 2.2vw, 1.55rem); line-hei
   border-radius: 50%; border-color: rgba(255,255,255,.35);
   background: transparent; color: white; font-size: 1.15rem;
 }
+
+/* Tela cheia: esconde cabeçalho, ferramentas e rodapé para o desenho
+   ocupar a tela toda. Também serve de reserva nos navegadores que não
+   permitem a tela cheia do sistema (ex.: Safari do iPhone). */
+body.immersive .topbar,
+body.immersive .toolbar,
+body.immersive .statusbar { display: none; }
+body.immersive .viewer { position: fixed; inset: 0; z-index: 30; }
+.immersive-bar {
+  position: fixed; left: 50%; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 70;
+  display: none; align-items: center; gap: .4rem;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 1rem);
+  padding: .45rem .55rem; border-radius: 999px;
+  background: rgba(11,36,64,.92); box-shadow: var(--shadow);
+}
+body.immersive .immersive-bar { display: flex; }
+.immersive-bar button { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.10); color: white; }
+.immersive-bar button:hover { background: rgba(255,255,255,.20); }
+.immersive-bar #zoomOutFloat, .immersive-bar #zoomInFloat { width: 38px; padding-inline: 0; font-size: 1.05rem; }
+#zoomLabelFloat { min-width: 3.4rem; text-align: center; color: #d7e2f1; font-size: .84rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .immersive-bar { gap: .3rem; padding: .4rem .45rem; }
+  .immersive-bar button { padding: .48rem .55rem; font-size: .82rem; }
+  #zoomLabelFloat { min-width: 2.9rem; }
+}
