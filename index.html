@@ -8,6 +8,13 @@
   <meta name="description" content="Diagrama Unifilar das Linhas 11, 12 e 13 — Rede Aérea de Tração 3kVcc, Sinalização 4,4kV e Linhas de Transmissão de 34,5kV e 13,8kV.">
   <title>Diagrama Unifilar — Linhas 11, 12 e 13</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2440'/%3E%3Cpath d='M10 42h44M18 42V24m14 18V18m14 24V28' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='20' r='4' fill='white'/%3E%3Ccircle cx='32' cy='14' r='4' fill='white'/%3E%3Ccircle cx='46' cy='24' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Unifilar 11·12·13">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,6 +54,7 @@
     </div>
 
     <div class="tool-group actions">
+      <button id="installButton" type="button">Instalar / offline</button>
       <button id="infoButton" type="button">Informações</button>
       <a class="button-link" href="DES-MAN-9SRA-36-0003-V0_Diagrama_Unifilar_Geral.pdf" target="_blank" rel="noopener">Abrir PDF</a>
       <a class="button-link primary" href="DES-MAN-9SRA-36-0003-V0_Diagrama_Unifilar_Geral.pdf" download>Baixar PDF</a>
@@ -68,6 +76,11 @@
     <span id="status">Documento DES-MAN-9SRA-36-0003 · Folha 00 · Sem escala</span>
     <span class="status-right">Confira sempre a condição real em campo e com o CCM antes de qualquer atuação.</span>
   </footer>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toastText"></span>
+    <button id="toastClose" type="button" aria-label="Fechar aviso">×</button>
+  </div>
 
   <aside id="infoDrawer" class="drawer" aria-hidden="true" aria-label="Informações do documento">
     <div class="drawer-head">

@@ -364,31 +364,99 @@
     if (!interacted) fit(); else render();
   }).observe(viewer);
 
+  // Acesso offline (PWA): guarda o site, o desenho, a busca e o PDF no aparelho.
+  const installButton = document.getElementById('installButton');
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  let installPrompt = null;
+  let toastTimer = null;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 14000);
+  }
+  document.getElementById('toastClose').addEventListener('click', () => { toast.hidden = true; });
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    installButton.textContent = 'Offline pronto ✓';
+    showToast('Aplicativo instalado. Depois do primeiro carregamento completo, o diagrama funciona sem internet pelo ícone na tela inicial.');
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (isStandalone) {
+      showToast('Você já está usando o aplicativo instalado. O diagrama, a busca e o PDF ficam guardados neste aparelho para uso offline.');
+      return;
+    }
+    if (installPrompt) {
+      installPrompt.prompt();
+      await installPrompt.userChoice.catch(() => null);
+      installPrompt = null;
+      return;
+    }
+    const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    showToast(isApple
+      ? 'No iPhone: abra este site no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abra uma vez com internet para baixar o diagrama; depois ele funciona offline pelo ícone.'
+      : 'Para instalar: abra o menu do navegador e toque em “Instalar aplicativo” ou “Adicionar à tela inicial”. Abra uma vez com internet para baixar o diagrama (cerca de 5 MB); depois ele funciona offline pelo ícone.');
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => navigator.serviceWorker.ready)
+        .then(() => {
+          installButton.textContent = isStandalone ? 'Offline pronto ✓' : 'Instalar / offline ✓';
+          installButton.title = 'Diagrama guardado neste aparelho para uso offline';
+        })
+        .catch(() => { /* o site continua funcionando online normalmente */ });
+    });
+  }
+
+  // Dados do desenho embutidos como reserva: mesmo se o diagram.json não
+  // carregar (por exemplo, numa abertura offline parcial), o mapa e o zoom funcionam.
+  const FALLBACK_META = {
+    width: 16384,
+    height: 4334,
+    slices: [1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => ({
+      file: `diagrama-parte-${n}.webp`,
+      x: i * 2048,
+      width: 2048
+    }))
+  };
+
+  function initDiagram(data) {
+    if (meta) return;
+    meta = data && data.slices ? data : FALLBACK_META;
+    let loaded = 0;
+    for (const slice of meta.slices) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.style.left = `${slice.x}px`;
+      img.style.top = '0px';
+      img.style.width = `${slice.width + 1}px`;
+      img.style.height = `${meta.height}px`;
+      img.addEventListener('load', () => {
+        loaded += 1;
+        if (loaded >= 2) loading.hidden = true;
+      }, { once: true });
+      img.src = slice.file;
+      diagramLayer.appendChild(img);
+    }
+    fit();
+    setTimeout(() => { loading.hidden = true; }, 3500);
+  }
+
   fetch('diagram.json')
     .then(r => { if (!r.ok) throw new Error('diagram'); return r.json(); })
-    .then(data => {
-      meta = data;
-      let loaded = 0;
-      for (const slice of meta.slices) {
-        const img = document.createElement('img');
-        img.alt = '';
-        img.decoding = 'async';
-        img.draggable = false;
-        img.style.left = `${slice.x}px`;
-        img.style.top = '0px';
-        img.style.width = `${slice.width + 1}px`;
-        img.style.height = `${meta.height}px`;
-        img.addEventListener('load', () => {
-          loaded += 1;
-          if (loaded >= 2) loading.hidden = true;
-        }, { once: true });
-        img.src = slice.file;
-        diagramLayer.appendChild(img);
-      }
-      fit();
-      setTimeout(() => { loading.hidden = true; }, 3500);
-    })
-    .catch(() => {
-      loading.textContent = 'Não foi possível carregar o diagrama. Abra o PDF original pelo botão acima.';
-    });
+    .then(initDiagram)
+    .catch(() => initDiagram(FALLBACK_META));
 })();

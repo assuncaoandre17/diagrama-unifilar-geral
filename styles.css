@@ -225,3 +225,19 @@ h1 { margin: .12rem 0 .1rem; font-size: clamp(1.05rem, 2.2vw, 1.55rem); line-hei
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.toast {
+  position: fixed; left: 50%; bottom: 3.2rem; z-index: 60;
+  display: flex; align-items: center; gap: .8rem;
+  width: min(560px, calc(100vw - 1.5rem));
+  transform: translateX(-50%);
+  padding: .78rem .9rem; border-radius: 13px;
+  background: rgba(11,36,64,.96); color: #eef4fc;
+  box-shadow: var(--shadow); font-size: .9rem; line-height: 1.45;
+}
+.toast[hidden] { display: none; }
+.toast button {
+  flex: 0 0 auto; width: 32px; height: 32px; padding: 0;
+  border-radius: 50%; border-color: rgba(255,255,255,.35);
+  background: transparent; color: white; font-size: 1.15rem;
+}
